@@ -1,9 +1,8 @@
-import type { NextApiRequest } from "next"
-import { NextResponse } from "next/server"
+import { NextResponse, NextRequest } from "next/server"
 import { ManagementClient } from "auth0"
 import { auth0 } from "@/lib/auth0"
 
-export const GET = auth0.withApiAuthRequired(async (req: NextApiRequest) => {
+export const GET = async (req: NextRequest) => {
   const auth0Domain = process.env.NEXT_PUBLIC_AUTH0_DOMAIN
   const canonicalDomain = process.env.AUTH0_CANONICAL_DOMAIN
   const clientId = process.env.AUTH0_CLIENT_ID
@@ -14,16 +13,15 @@ export const GET = auth0.withApiAuthRequired(async (req: NextApiRequest) => {
 
   const session = await auth0.getSession(req)
   if (!session) {
-    return NextResponse.json({ error: "Could not retrieve session info" }, { status: 500 })
+    return NextResponse.json({ error: "User not authenticated" }, { status: 401 })
   }
 
-  const mgmtClient = new ManagementClient({
-    domain: canonicalDomain,
-    clientId,
-    clientSecret,
-  })
-
   try {
+    const mgmtClient = new ManagementClient({
+      domain: canonicalDomain,
+      clientId,
+      clientSecret,
+    })
     const res = await mgmtClient.guardian.enrollments.createTicket({
       user_id: session.user.sub,
       factor: "webauthn-platform",
@@ -34,4 +32,4 @@ export const GET = auth0.withApiAuthRequired(async (req: NextApiRequest) => {
     console.error("Push enrollment polling error:", error)
     return NextResponse.json({ error: "Internal server error" }, { status: 500 })
   }
-})
+}
