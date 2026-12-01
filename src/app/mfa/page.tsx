@@ -19,6 +19,16 @@ export default withPageAuthRequired(() => {
     <main className="font-['Roboto',sans-serif] bg-white p-8 rounded-lg shadow-md">
       <h2 className="text-gray-800 text-2xl font-bold">MFA API Tester</h2>
 
+      <section className="mt-8 mb-8">
+        <a
+          href="/api/mfa/ticket"
+          target="_blank"
+          className="text-primary no-underline py-2 px-3 rounded-sm bg-gray-50 border border-gray-300 transition-all inline-block hover:bg-primary hover:text-white"
+        >
+          Create MFA Enrollment Ticket
+        </a>
+      </section>
+
       <ErrorBoundary fallback={createMFAErrorFallback("Authenticators")}>
         <section className="mb-8">
           <Authenticators />

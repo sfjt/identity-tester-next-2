@@ -75,7 +75,7 @@ export default function Page() {
       const { accessToken, sessionToken } = await client.anonymous.createSession({
         ...state.params,
         audience: process.env.NEXT_PUBLIC_DEFAULT_AUDIENCE || "",
-        scope: "test:anon"
+        scope: "test:anon",
       })
       setState({
         ...state,
@@ -91,7 +91,7 @@ export default function Page() {
     try {
       const { accessToken } = await client.anonymous.getTokenSilently({
         audience: process.env.NEXT_PUBLIC_DEFAULT_AUDIENCE || "",
-        scope: "test:anon"
+        scope: "test:anon",
       })
       setState({
         ...state,
